@@ -20,7 +20,7 @@ export function VoiceGroup({
   const count = ids.filter((id) => selected.has(id)).length;
   return (
     <section>
-      <div className="flex items-center gap-2 rounded border border-border bg-surface-container-low px-3">
+      <div className="flex items-center rounded border border-border bg-surface-container-low transition-colors hover:bg-surface-container/60">
         {ids.length > 0 && (
           <input
             type="checkbox"
@@ -30,14 +30,17 @@ export function VoiceGroup({
             }}
             checked={count === ids.length}
             onChange={() => onToggle(ids)}
-            className="size-4 shrink-0 cursor-pointer accent-primary"
+            className="ml-3 size-4 shrink-0 cursor-pointer accent-primary"
           />
         )}
+        {/* Disable global button:active scale(0.98) so clicking the left chevron on a full-width header cannot shrink the button away from the pointer before mouseup. */}
         <button
           type="button"
           aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
-          className="flex min-w-0 flex-1 items-center gap-2 py-2 text-left text-sm"
+          onClick={() => setExpanded((current) => !current)}
+          className={`flex min-w-0 flex-1 items-center gap-2 py-2 pr-3 text-left text-sm active:transform-none ${
+            ids.length > 0 ? 'pl-2' : 'pl-3'
+          }`}
         >
           {expanded ? (
             <ChevronDown className="size-4 shrink-0" />
